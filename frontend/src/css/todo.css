@@ -1,0 +1,467 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* ==============================
+   GLOBAL RESET
+============================== */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* ==============================
+   MAIN CONTAINER
+============================== */
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #153677, #4e085f);
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ==============================
+   TODO APP CARD
+============================== */
+
+.todo-app {
+    width: 100%;
+    max-width: 600px;
+    background-color: #fff;
+    padding: 40px 30px 50px;
+    border-radius: 15px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* ==============================
+   APP TITLE
+============================== */
+
+.app-title {
+    width: 100%;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.app-title h2 {
+    color: #002765;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.app-title i {
+    color: #002765;
+    font-size: 27px;
+}
+
+/* ==============================
+   INPUT ROW
+============================== */
+
+.row {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background-color: #f1f2f6;
+    padding: 15px;
+    border-radius: 15px;
+}
+
+/* INPUT FIELDS */
+
+.row input {
+    width: 100%;
+    border: 1px solid #ddd;
+    outline: none;
+    background-color: #fff;
+    padding: 14px 18px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 15px;
+    color: #333;
+    transition: all 0.3s ease;
+}
+
+.row input:focus {
+    border-color: #153677;
+    box-shadow: 0 0 0 3px rgba(21, 54, 119, 0.1);
+}
+
+.row input::placeholder {
+    color: #999;
+}
+
+/* ==============================
+   ADD BUTTON
+============================== */
+
+button {
+    border: none;
+    cursor: pointer;
+    outline: none;
+    padding: 13px 30px;
+    border-radius: 10px;
+    background-color: #ff5945;
+    color: #fff;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.row button {
+    width: 100%;
+}
+
+button:hover {
+    background-color: #e94735;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* ==============================
+   TODO LIST
+============================== */
+
+#list-container {
+    width: 100%;
+    list-style: none;
+}
+
+/* INDIVIDUAL TASK */
+
+#list-container li {
+    width: 100%;
+    position: relative;
+    background-color: #f7f8fc;
+    border: 1px solid #eceef4;
+    border-radius: 12px;
+    padding: 16px 50px 16px 48px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#list-container li:hover {
+    background-color: #f0f2f9;
+    transform: translateX(3px);
+}
+
+/* TASK TITLE */
+
+#list-container li h3 {
+    color: #002765;
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    overflow-wrap: anywhere;
+}
+
+/* TASK DESCRIPTION */
+
+#list-container li p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* ==============================
+   TASK CHECKBOX CIRCLE
+============================== */
+
+#list-container li::before {
+    content: '';
+    position: absolute;
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 2px solid #ff5945;
+    transition: all 0.3s ease;
+}
+
+/* COMPLETED TASK */
+
+#list-container li.checked {
+    opacity: 0.7;
+}
+
+#list-container li.checked h3,
+#list-container li.checked p {
+    color: #999;
+    text-decoration: line-through;
+}
+
+#list-container li.checked::before {
+    background-color: #ff5945;
+    border-color: #ff5945;
+}
+
+/* CHECKMARK */
+
+#list-container li.checked::after {
+    content: '✓';
+    position: absolute;
+    left: 19px;
+    top: 50%;
+    transform: translateY(-55%);
+    color: #fff;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* ==============================
+   DELETE BUTTON
+============================== */
+
+#list-container li span {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #777;
+    font-size: 20px;
+    font-weight: 500;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#list-container li span:hover {
+    background-color: #ff5945;
+    color: #050404;
+}
+
+/* ==============================
+   EMPTY TASK LIST
+============================== */
+
+.empty-message {
+    text-align: center;
+    color: #999;
+    font-size: 14px;
+    padding: 20px 10px;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media screen and (max-width: 600px) {
+
+    .container {
+        padding: 15px;
+        align-items: flex-start;
+    }
+
+    .todo-app {
+        padding: 30px 20px;
+        margin-top: 20px;
+        gap: 20px;
+    }
+
+    .app-title h2 {
+        font-size: 24px;
+    }
+
+    .app-title i {
+        font-size: 23px;
+    }
+
+    #list-container li {
+        padding: 14px 45px 14px 45px;
+    }
+}
+
+@media screen and (max-width: 400px) {
+
+    .container {
+        padding: 10px;
+    }
+
+    .todo-app {
+        padding: 25px 15px;
+    }
+
+    .app-title h2 {
+        font-size: 21px;
+    }
+
+    .row {
+        padding: 10px;
+    }
+
+    .row input {
+        font-size: 14px;
+        padding: 12px;
+    }
+
+    .row button {
+        padding: 12px;
+        font-size: 15px;
+    }
+
+    #list-container li h3 {
+        font-size: 15px;
+    }
+
+    #list-container li p {
+        font-size: 13px;
+    }
+}
+
+
+/* ==============================
+   TASK CONTENT
+============================== */
+
+#list-container li {
+    padding: 16px;
+    padding-right: 110px;
+    min-height: 85px;
+}
+
+.task-content {
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+/* ==============================
+   TASK ACTION BUTTONS
+============================== */
+
+.task-actions {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* EDIT BUTTON */
+
+/* Remove Old Checkbox Circle */
+
+#list-container li::before,
+#list-container li::after {
+    display: none;
+    content: none;
+}
+
+/* Task Layout */
+
+#list-container li {
+    padding: 16px;
+    padding-right: 155px;
+    min-height: 85px;
+}
+
+.task-content {
+    cursor: pointer;
+}
+
+/* Action Buttons */
+
+.task-actions {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Common Button Styling */
+
+.task-actions button {
+    width: auto;
+    min-width: 65px;
+    height: 36px;
+    padding: 0 10px;
+
+    border: none;
+    border-radius: 7px;
+
+    color: white !important;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: inherit;
+
+    cursor: pointer;
+    transform: none;
+}
+
+/* Edit */
+
+.task-actions .edit-btn {
+    background: #153677;
+}
+
+.task-actions .edit-btn:hover {
+    background: #0b2454;
+}
+
+/* Delete */
+
+.task-actions .delete-btn {
+    background: #ff5945;
+}
+
+.task-actions .delete-btn:hover {
+    background: #d93625;
+}
+
+/* Responsive */
+
+@media screen and (max-width: 450px) {
+    #list-container li {
+        padding: 14px;
+        padding-bottom: 60px;
+    }
+
+    .task-actions {
+        top: auto;
+        bottom: 10px;
+        right: 10px;
+        transform: none;
+    }
+}
